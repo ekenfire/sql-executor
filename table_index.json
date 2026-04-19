@@ -1,0 +1,945 @@
+{
+  "tables": [
+    {
+      "name": "carts",
+      "description": "购物车表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "购物车ID"
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "description": "用户ID"
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "description": "商品ID"
+        },
+        {
+          "name": "sku_id",
+          "type": "INTEGER",
+          "description": "SKU ID"
+        },
+        {
+          "name": "quantity",
+          "type": "INT",
+          "description": "数量"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "categories",
+      "description": "商品分类表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "分类ID"
+        },
+        {
+          "name": "parent_id",
+          "type": "INTEGER",
+          "description": "父分类ID"
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(50)",
+          "description": "分类名称"
+        },
+        {
+          "name": "level",
+          "type": "TINYINT",
+          "description": "层级"
+        },
+        {
+          "name": "sort_order",
+          "type": "INT",
+          "description": "排序"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "coupons",
+      "description": "优惠券表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "优惠券ID"
+        },
+        {
+          "name": "coupon_name",
+          "type": "VARCHAR(100)",
+          "description": "优惠券名称"
+        },
+        {
+          "name": "coupon_type",
+          "type": "TINYINT",
+          "description": "类型:1满减,2折扣"
+        },
+        {
+          "name": "discount",
+          "type": "DECIMAL(10,2)",
+          "description": "优惠金额或折扣"
+        },
+        {
+          "name": "min_amount",
+          "type": "DECIMAL(10,2)",
+          "description": "最低消费"
+        },
+        {
+          "name": "total_count",
+          "type": "INT",
+          "description": "发放总量"
+        },
+        {
+          "name": "remain_count",
+          "type": "INT",
+          "description": "剩余数量"
+        },
+        {
+          "name": "start_time",
+          "type": "DATETIME",
+          "description": "开始时间"
+        },
+        {
+          "name": "end_time",
+          "type": "DATETIME",
+          "description": "结束时间"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "favorites",
+      "description": "商品收藏表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "收藏ID"
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "description": "用户ID"
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "description": "商品ID"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "inventory",
+      "description": "库存表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "库存ID"
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "description": "商品ID"
+        },
+        {
+          "name": "warehouse_id",
+          "type": "INTEGER",
+          "description": "仓库ID"
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "description": "库存数量"
+        },
+        {
+          "name": "available_quantity",
+          "type": "INTEGER",
+          "description": "可用数量"
+        },
+        {
+          "name": "locked_quantity",
+          "type": "INTEGER",
+          "description": "锁定数量"
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "description": "更新时间"
+        }
+      ]
+    },
+    {
+      "name": "operation_logs",
+      "description": "操作日志表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "日志ID"
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "description": "操作用户ID"
+        },
+        {
+          "name": "module",
+          "type": "VARCHAR(50)",
+          "description": "模块"
+        },
+        {
+          "name": "action",
+          "type": "VARCHAR(50)",
+          "description": "操作"
+        },
+        {
+          "name": "ip_address",
+          "type": "VARCHAR(50)",
+          "description": "IP地址"
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(500)",
+          "description": "描述"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "order_items",
+      "description": "订单明细表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "明细ID"
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "description": "订单ID"
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "description": "商品ID"
+        },
+        {
+          "name": "sku_id",
+          "type": "INTEGER",
+          "description": "SKU ID"
+        },
+        {
+          "name": "product_name",
+          "type": "VARCHAR(200)",
+          "description": "商品名称"
+        },
+        {
+          "name": "sku_spec",
+          "type": "VARCHAR(100)",
+          "description": "规格"
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL(10,2)",
+          "description": "单价"
+        },
+        {
+          "name": "quantity",
+          "type": "INT",
+          "description": "数量"
+        },
+        {
+          "name": "total_amount",
+          "type": "DECIMAL(10,2)",
+          "description": "小计"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "description": "订单表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "订单ID"
+        },
+        {
+          "name": "order_no",
+          "type": "VARCHAR(50)",
+          "description": "订单号"
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "description": "用户ID"
+        },
+        {
+          "name": "shop_id",
+          "type": "INTEGER",
+          "description": "店铺ID"
+        },
+        {
+          "name": "total_amount",
+          "type": "DECIMAL(10,2)",
+          "description": "订单总金额"
+        },
+        {
+          "name": "pay_amount",
+          "type": "DECIMAL(10,2)",
+          "description": "实付金额"
+        },
+        {
+          "name": "freight",
+          "type": "DECIMAL(10,2)",
+          "description": "运费"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态:1待付款,2已付款,3已发货,4已完成,5已取消"
+        },
+        {
+          "name": "pay_time",
+          "type": "DATETIME",
+          "description": "支付时间"
+        },
+        {
+          "name": "ship_time",
+          "type": "DATETIME",
+          "description": "发货时间"
+        },
+        {
+          "name": "receive_time",
+          "type": "DATETIME",
+          "description": "收货时间"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "description": "更新时间"
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "description": "支付记录表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "支付ID"
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "description": "订单ID"
+        },
+        {
+          "name": "pay_no",
+          "type": "VARCHAR(100)",
+          "description": "支付流水号"
+        },
+        {
+          "name": "payment_method",
+          "type": "VARCHAR(20)",
+          "description": "支付方式:alipay,wechat,card"
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(10,2)",
+          "description": "支付金额"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态:1成功,0失败"
+        },
+        {
+          "name": "pay_time",
+          "type": "DATETIME",
+          "description": "支付时间"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "product_skus",
+      "description": "商品SKU规格表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "SKU ID"
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "description": "商品ID"
+        },
+        {
+          "name": "sku_code",
+          "type": "VARCHAR(50)",
+          "description": "SKU编码"
+        },
+        {
+          "name": "spec_name",
+          "type": "VARCHAR(100)",
+          "description": "规格名称"
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL(10,2)",
+          "description": "售价"
+        },
+        {
+          "name": "stock",
+          "type": "INTEGER",
+          "description": "库存"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态"
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "description": "商品表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "商品ID"
+        },
+        {
+          "name": "shop_id",
+          "type": "INTEGER",
+          "description": "店铺ID"
+        },
+        {
+          "name": "category_id",
+          "type": "INTEGER",
+          "description": "分类ID"
+        },
+        {
+          "name": "product_name",
+          "type": "VARCHAR(200)",
+          "description": "商品名称"
+        },
+        {
+          "name": "product_code",
+          "type": "VARCHAR(50)",
+          "description": "商品编码"
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL(10,2)",
+          "description": "售价"
+        },
+        {
+          "name": "cost",
+          "type": "DECIMAL(10,2)",
+          "description": "成本价"
+        },
+        {
+          "name": "stock",
+          "type": "INTEGER",
+          "description": "库存数量"
+        },
+        {
+          "name": "sold_count",
+          "type": "INTEGER",
+          "description": "销量"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态:1上架,0下架"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "description": "商品描述"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "description": "更新时间"
+        }
+      ]
+    },
+    {
+      "name": "refunds",
+      "description": "退换货表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "退款ID"
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "description": "订单ID"
+        },
+        {
+          "name": "order_item_id",
+          "type": "INTEGER",
+          "description": "订单明细ID"
+        },
+        {
+          "name": "refund_no",
+          "type": "VARCHAR(50)",
+          "description": "退款单号"
+        },
+        {
+          "name": "refund_type",
+          "type": "TINYINT",
+          "description": "类型:1仅退款,2退货退款"
+        },
+        {
+          "name": "amount",
+          "type": "DECIMAL(10,2)",
+          "description": "退款金额"
+        },
+        {
+          "name": "reason",
+          "type": "VARCHAR(200)",
+          "description": "退款原因"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态:1待处理,2已退款,3已拒绝"
+        },
+        {
+          "name": "handle_time",
+          "type": "DATETIME",
+          "description": "处理时间"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "reviews",
+      "description": "商品评价表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "评价ID"
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "description": "订单ID"
+        },
+        {
+          "name": "product_id",
+          "type": "INTEGER",
+          "description": "商品ID"
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "description": "用户ID"
+        },
+        {
+          "name": "rating",
+          "type": "TINYINT",
+          "description": "评分1-5"
+        },
+        {
+          "name": "content",
+          "type": "TEXT",
+          "description": "评价内容"
+        },
+        {
+          "name": "images",
+          "type": "VARCHAR(500)",
+          "description": "评价图片,逗号分隔"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态:1显示,0隐藏"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "shipments",
+      "description": "物流表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "物流ID"
+        },
+        {
+          "name": "order_id",
+          "type": "INTEGER",
+          "description": "订单ID"
+        },
+        {
+          "name": "express_company",
+          "type": "VARCHAR(50)",
+          "description": "快递公司"
+        },
+        {
+          "name": "express_no",
+          "type": "VARCHAR(50)",
+          "description": "快递单号"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态:1已发货,2运输中,3已签收"
+        },
+        {
+          "name": "ship_time",
+          "type": "DATETIME",
+          "description": "发货时间"
+        },
+        {
+          "name": "deliver_time",
+          "type": "DATETIME",
+          "description": "签收时间"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "shops",
+      "description": "商家店铺表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "店铺ID"
+        },
+        {
+          "name": "shop_name",
+          "type": "VARCHAR(100)",
+          "description": "店铺名称"
+        },
+        {
+          "name": "owner_id",
+          "type": "INTEGER",
+          "description": "店主用户ID"
+        },
+        {
+          "name": "category",
+          "type": "VARCHAR(50)",
+          "description": "店铺类目"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态:1营业,0关闭"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "sms_records",
+      "description": "短信发送记录表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "短信ID"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "description": "手机号"
+        },
+        {
+          "name": "template_code",
+          "type": "VARCHAR(50)",
+          "description": "模板编码"
+        },
+        {
+          "name": "content",
+          "type": "VARCHAR(500)",
+          "description": "短信内容"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态:1成功,0失败"
+        },
+        {
+          "name": "send_time",
+          "type": "DATETIME",
+          "description": "发送时间"
+        }
+      ]
+    },
+    {
+      "name": "sqlite_sequence",
+      "description": "sqlite_sequence",
+      "fields": [
+        {
+          "name": "name",
+          "type": "",
+          "description": "name"
+        },
+        {
+          "name": "seq",
+          "type": "",
+          "description": "seq"
+        }
+      ]
+    },
+    {
+      "name": "user_addresses",
+      "description": "用户地址表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "地址ID"
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "description": "用户ID"
+        },
+        {
+          "name": "receiver_name",
+          "type": "VARCHAR(50)",
+          "description": "收货人姓名"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "description": "收货人电话"
+        },
+        {
+          "name": "province",
+          "type": "VARCHAR(50)",
+          "description": "省份"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(50)",
+          "description": "城市"
+        },
+        {
+          "name": "district",
+          "type": "VARCHAR(50)",
+          "description": "区县"
+        },
+        {
+          "name": "detail_address",
+          "type": "VARCHAR(200)",
+          "description": "详细地址"
+        },
+        {
+          "name": "is_default",
+          "type": "TINYINT",
+          "description": "是否默认地址"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "user_coupons",
+      "description": "用户优惠券表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "用户优惠券ID"
+        },
+        {
+          "name": "user_id",
+          "type": "INTEGER",
+          "description": "用户ID"
+        },
+        {
+          "name": "coupon_id",
+          "type": "INTEGER",
+          "description": "优惠券ID"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态:1未使用,0已使用"
+        },
+        {
+          "name": "used_time",
+          "type": "DATETIME",
+          "description": "使用时间"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "创建时间"
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "description": "用户表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "用户ID"
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(50)",
+          "description": "用户名"
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "description": "邮箱"
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(20)",
+          "description": "手机号"
+        },
+        {
+          "name": "nickname",
+          "type": "VARCHAR(50)",
+          "description": "昵称"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态:1正常,0禁用"
+        },
+        {
+          "name": "created_at",
+          "type": "DATETIME",
+          "description": "注册时间"
+        },
+        {
+          "name": "updated_at",
+          "type": "DATETIME",
+          "description": "更新时间"
+        }
+      ]
+    },
+    {
+      "name": "warehouses",
+      "description": "仓库表",
+      "fields": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "description": "仓库ID"
+        },
+        {
+          "name": "warehouse_name",
+          "type": "VARCHAR(100)",
+          "description": "仓库名称"
+        },
+        {
+          "name": "province",
+          "type": "VARCHAR(50)",
+          "description": "省份"
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(50)",
+          "description": "城市"
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(200)",
+          "description": "详细地址"
+        },
+        {
+          "name": "status",
+          "type": "TINYINT",
+          "description": "状态"
+        }
+      ]
+    }
+  ]
+}

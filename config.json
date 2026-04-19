@@ -1,0 +1,20 @@
+{
+  "llm": {
+    "provider": "deepseek",
+    "api_key": "sk-45687ca0278046d3bb93f9d1e05d1c4f",
+    "model": "deepseek-chat",
+    "temperature": 0.3,
+    "timeout": 60
+  },
+  "database": {
+    "type": "sqlite",
+    "path": "tests/test.db"
+  },
+  "output": {
+    "path": "./exports",
+    "filename_template": "{date}_{query}.xlsx"
+  },
+  "executor": {
+    "max_retries": 3
+  }
+}

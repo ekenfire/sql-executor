@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL查询助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .query-section {
+            padding: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .query-input-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .query-input {
+            flex: 1;
+            padding: 16px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .query-input:focus {
+            border-color: #667eea;
+        }
+
+        .query-btn {
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .query-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .query-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .example-tag {
+            padding: 6px 14px;
+            font-size: 13px;
+            color: #667eea;
+            background: #f0f0ff;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .example-tag:hover {
+            background: #e0e0ff;
+        }
+
+        .result-section {
+            padding: 30px;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-stats {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .sql-display {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 16px 20px;
+            border-radius: 10px;
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 14px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .sql-label {
+            color: #569cd6;
+            margin-right: 10px;
+        }
+
+        .data-table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .data-table th {
+            background: #f8f9fa;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #eee;
+            color: #444;
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            color: white;
+            background: #28a745;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .download-btn:hover {
+            background: #218838;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            color: #666;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-display {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            color: #c53030;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .history-section {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+
+        .history-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .history-status {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .history-status.success {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .history-status.failed {
+            background: #fed7d7;
+            color: #822727;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .tables-section {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+        }
+
+        .tables-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .tables-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .toggle-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            color: #667eea;
+            background: white;
+            border: 1px solid #667eea;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .table-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .table-item {
+            padding: 6px 12px;
+            font-size: 13px;
+            color: #555;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .config-section {
+            padding: 15px 30px;
+            background: #fffbf0;
+            border-top: 1px solid #f6e05e;
+            font-size: 13px;
+            color: #744210;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SQL查询助手</h1>
+            <p>用自然语言描述你的需求，AI帮你生成SQL并查询</p>
+        </div>
+
+        <div class="main-card">
+            <div class="query-section">
+                <div class="query-input-wrapper">
+                    <input type="text" class="query-input" id="queryInput" placeholder="例如：查询最近一周的订单，按金额排序" />
+                    <button class="query-btn" id="queryBtn" onclick="doQuery()">查询</button>
+                </div>
+                <div class="examples">
+                    <span class="example-tag" onclick="fillQuery('查询所有用户')">查询所有用户</span>
+                    <span class="example-tag" onclick="fillQuery('统计每个分类的商品数量')">统计商品分类</span>
+                    <span class="example-tag" onclick="fillQuery('查询订单金额最高的10个订单')">Top订单</span>
+                    <span class="example-tag" onclick="fillQuery('查询每个订单的用户姓名和电话')">跨表查询</span>
+                    <span class="example-tag" onclick="fillQuery('查询最近7天没有购买的用户')">用户分析</span>
+                </div>
+            </div>
+
+            <div class="result-section" id="resultSection">
+                <div class="empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <p>输入查询内容，点击查询按钮开始</p>
+                </div>
+            </div>
+
+            <div class="tables-section" id="tablesSection">
+                <div class="tables-header">
+                    <span class="tables-title">📊 数据库表结构</span>
+                    <button class="toggle-btn" onclick="loadTables()">刷新</button>
+                </div>
+                <div class="table-list" id="tableList">
+                    <div class="loading">加载中...</div>
+                </div>
+            </div>
+
+            <div class="config-section" id="configSection">
+                <strong>配置:</strong> <span id="configInfo">加载中...</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '';
+
+        // 加载配置
+        async function loadConfig() {
+            try {
+                const res = await fetch(API_BASE + '/api/config');
+                const data = await res.json();
+                if (data.database) {
+                    const db = data.database;
+                    let info = db.type || 'sqlite';
+                    if (db.type === 'mysql') {
+                        info = `${db.host}:${db.port}/${db.database}`;
+                    } else if (db.path) {
+                        info = db.path;
+                    }
+                    document.getElementById('configInfo').textContent = `数据库: ${info} | LLM: ${data.llm?.provider || 'qwen'}-${data.llm?.model || ''}`;
+                }
+            } catch (e) {
+                document.getElementById('configInfo').textContent = '配置加载失败';
+            }
+        }
+
+        // 加载表结构
+        async function loadTables() {
+            const list = document.getElementById('tableList');
+            list.innerHTML = '<div class="loading">加载中...</div>';
+            try {
+                const res = await fetch(API_BASE + '/api/tables');
+                const data = await res.json();
+                if (data.tables) {
+                    list.innerHTML = data.tables.map(t =>
+                        `<div class="table-item" title="${t.columns.map(c => c.name + ': ' + c.type).join(', ')}">${t.name} (${t.columns.length})</div>`
+                    ).join('');
+                }
+            } catch (e) {
+                list.innerHTML = '<div class="error-display">加载失败: ' + e.message + '</div>';
+            }
+        }
+
+        // 填充查询
+        function fillQuery(text) {
+            document.getElementById('queryInput').value = text;
+        }
+
+        // 执行查询
+        async function doQuery() {
+            const input = document.getElementById('queryInput');
+            const btn = document.getElementById('queryBtn');
+            const resultSection = document.getElementById('resultSection');
+
+            const query = input.value.trim();
+            if (!query) {
+                alert('请输入查询内容');
+                return;
+            }
+
+            // 显示加载状态
+            btn.disabled = true;
+            btn.textContent = '查询中...';
+            resultSection.innerHTML = '<div class="loading"><div class="spinner"></div>AI正在分析和生成SQL...</div>';
+
+            try {
+                const res = await fetch(API_BASE + '/api/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    renderResult(data);
+                } else {
+                    resultSection.innerHTML = `<div class="error-display">错误: ${data.error}</div>`;
+                }
+            } catch (e) {
+                resultSection.innerHTML = `<div class="error-display">请求失败: ${e.message}</div>`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '查询';
+            }
+        }
+
+        // 渲染结果
+        function renderResult(data) {
+            const resultSection = document.getElementById('resultSection');
+
+            let html = `
+                <div class="result-header">
+                    <span class="result-title">查询结果</span>
+                    <span class="result-stats">共 ${data.total} 条记录</span>
+                </div>
+                <div class="sql-display">
+                    <span class="sql-label">SQL:</span>${escapeHtml(data.sql)}
+                </div>
+            `;
+
+            if (data.download_url) {
+                html += `<a href="${API_BASE}${data.download_url}" class="download-btn" download>📥 下载Excel</a>`;
+            }
+
+            if (data.data && data.data.length > 0) {
+                const headers = Object.keys(data.data[0]);
+                html += `
+                    <div class="data-table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr>
+                            </thead>
+                            <tbody>
+                                ${data.data.map(row => `
+                                    <tr>${headers.map(h => `<td>${escapeHtml(String(row[h] ?? ''))}</td>`).join('')}</tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else {
+                html += '<div class="empty-state"><p>没有查询到数据</p></div>';
+            }
+
+            // 显示执行历史
+            if (data.history && data.history.length > 0) {
+                html += `
+                    <div class="history-section">
+                        <div class="history-title">执行历史</div>
+                        ${data.history.map(h => `
+                            <div class="history-item">
+                                <span class="history-status ${h.status}">${h.status === 'success' ? '成功' : '失败'}</span>
+                                <span>第${h.attempt}次</span>
+                                <span style="opacity:0.7">${h.sql?.substring(0, 60)}...</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            resultSection.innerHTML = html;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // 回车提交
+        document.getElementById('queryInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') doQuery();
+        });
+
+        // 初始化
+        loadConfig();
+        loadTables();
+    </script>
+</body>
+</html>

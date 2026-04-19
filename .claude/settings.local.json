@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python tests./init_test_db.py)",
+      "Bash(python tests/test_db_query.py)",
+      "Bash(python -c \"import sys; sys.stdout.reconfigure\\(encoding='utf-8'\\); exec\\(open\\('tests/test_db_query.py'\\).read\\(\\)\\)\")",
+      "Bash(python tests/init_test_db.py)",
+      "Bash(python generate_index.py)",
+      "Bash(python test_m3.py)",
+      "Bash(python test_m3.py sk-45687ca0278046d3bb93f9d1e05d1c4f)",
+      "Bash(python test_integration.py sk-45687ca0278046d3bb93f9d1e05d1c4f)",
+      "Bash(python web_app.py)",
+      "Bash(pip install:*)",
+      "Bash(curl -s http://localhost:5000/)",
+      "Bash(curl -s http://localhost:5000/api/tables)",
+      "Bash(curl -s -X POST http://localhost:5000/api/query -H \"Content-Type: application/json\" -d \"{\\\\\"query\\\\\":\\\\\"查询所有用户\\\\\"}\")",
+      "Bash(curl:*)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
