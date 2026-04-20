@@ -16,7 +16,11 @@
       "Bash(curl -s -X POST http://localhost:5000/api/query -H \"Content-Type: application/json\" -d \"{\\\\\"query\\\\\":\\\\\"查询所有用户\\\\\"}\")",
       "Bash(curl:*)",
       "Bash(git init *)",
-      "Bash(git add *)"
+      "Bash(git add *)",
+      "Bash(python -c \"import flask; print\\('Flask OK'\\)\")",
+      "Bash(python -c \"import web_app\")",
+      "Bash(sqlite3 *)",
+      "Bash(python *)"
     ]
   }
 }
